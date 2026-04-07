@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:movieapp/core/Routes/PageRouteNames.dart';
 import 'package:movieapp/core/Routes/app_router.dart';
-import 'package:movieapp/modules/splash_screen/splashScreen.dart';
 
 void main() {
   runApp(const MyApp());
