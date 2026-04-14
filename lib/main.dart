@@ -25,7 +25,7 @@ class MyApp extends StatelessWidget {
     return ToastificationWrapper(
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
-        title: 'Flutter Demo',
+        title: 'Movie app',
         theme: ThemeManager.getAppTheme(),
         initialRoute: PageRouteNames.splash,
         onGenerateRoute: AppRouter.onGenerateRoute,

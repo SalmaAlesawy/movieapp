@@ -62,158 +62,160 @@ class _RegisterScreenState extends State<RegisterScreen> {
         ),
         body: Form(
           key: formKey,
-          child: Column(
-            spacing: 16,
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: [
-              CarouselSlider.builder(
-                itemCount: profileImages.length,
-                itemBuilder: (context, index, realIndex) {
-                selectedImage= profileImages[index];
-                  return CircleAvatar(
-                    radius: 60,
-                    child: Image.asset(profileImages[index]),
-                  );
-                },
-                options: CarouselOptions(
-                  height: 200,
-                  viewportFraction: 0.3,
-                  enlargeCenterPage: true,
-                  enlargeFactor: 0.65,
-                  enlargeStrategy: CenterPageEnlargeStrategy.height,
-                  initialPage: 2,
-                  enableInfiniteScroll: true,
-                  scrollPhysics: BouncingScrollPhysics(),
+          child: SingleChildScrollView(
+            child: Column(
+              spacing: 16,
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                CarouselSlider.builder(
+                  itemCount: profileImages.length,
+                  itemBuilder: (context, index, realIndex) {
+                  selectedImage= profileImages[index];
+                    return CircleAvatar(
+                      radius: 60,
+                      child: Image.asset(profileImages[index]),
+                    );
+                  },
+                  options: CarouselOptions(
+                    height: 200,
+                    viewportFraction: 0.3,
+                    enlargeCenterPage: true,
+                    enlargeFactor: 0.65,
+                    enlargeStrategy: CenterPageEnlargeStrategy.height,
+                    initialPage: 2,
+                    enableInfiniteScroll: true,
+                    scrollPhysics: BouncingScrollPhysics(),
+                  ),
                 ),
-              ),
-              Customtextformfield(
-                validator: (value) {
-                  return AppValidators.validateName(value);
-                },
-                prefixIcon: Assets.icons.iconIdentification.svg(
-                  width: 37.52571487426758,
-                  height: 36.776641845703125,
+                Customtextformfield(
+                  validator: (value) {
+                    return AppValidators.validateName(value);
+                  },
+                  prefixIcon: Assets.icons.iconIdentification.svg(
+                    width: 37.52571487426758,
+                    height: 36.776641845703125,
+                  ),
+                  controller: nameController,
+                  hintText: "Name",
                 ),
-                controller: nameController,
-                hintText: "Name",
-              ),
-              Customtextformfield(
-                validator: (value) {
-                  return AppValidators.validateEmail(value);
-                },
-                prefixIcon: Assets.icons.emalicn.svg(width: 31, height: 25),
-                controller: emailController,
-                hintText: "Email",
-              ),
-              Customtextformfield(
-                validator: (value) {
-                  return AppValidators.validatePassword(value);
-                },
-                prefixIcon: Assets.icons.passwordicn.svg(width: 25, height: 31),
-                controller: passwordController,
-                hintText: "Password",
-                suffixIcon: Assets.icons.eyeofficn.svg(
-                  width: 30.726966857910156,
-                  height: 30.113611221313477,
+                Customtextformfield(
+                  validator: (value) {
+                    return AppValidators.validateEmail(value);
+                  },
+                  prefixIcon: Assets.icons.emalicn.svg(width: 31, height: 25),
+                  controller: emailController,
+                  hintText: "Email",
                 ),
-              ),
-              Customtextformfield(
-                validator: (value) {
-                  return AppValidators.validateConfirmPassword(
-                    value,
-                    passwordController.text,
-                  );
-                },
-                prefixIcon: Assets.icons.passwordicn.svg(width: 25, height: 31),
-                controller: confirmController,
-                hintText: "Confirm Password",
-                suffixIcon: Assets.icons.eyeofficn.svg(
-                  width: 30.726966857910156,
-                  height: 30.113611221313477,
+                Customtextformfield(
+                  validator: (value) {
+                    return AppValidators.validatePassword(value);
+                  },
+                  prefixIcon: Assets.icons.passwordicn.svg(width: 25, height: 31),
+                  controller: passwordController,
+                  hintText: "Password",
+                  suffixIcon: Assets.icons.eyeofficn.svg(
+                    width: 30.726966857910156,
+                    height: 30.113611221313477,
+                  ),
                 ),
-              ),
-              Customtextformfield(
-                validator: (value) {
-                  return AppValidators.validatePhone(value);
-                },
-                prefixIcon: Assets.icons.phoneIcn.svg(width: 25, height: 25),
-                controller: phoneController,
-                hintText: "Phone",
-              ),
-              BlocConsumer<RegisterCubit, RegisterState>(
-                listener: (context, state) {
-                  switch (state) {
-                    case RegisterInitial():
-                      SizedBox.shrink();
-                    case RegisterLoading():
-                      Center(child: CircularProgressIndicator());
-                    case RegisterSuccess():
-                      toastification.show(
-                        type: ToastificationType.success,
-                        title: Text("Registered Successfully"),
-                        autoCloseDuration: Duration(seconds: 3),
-                      );
-                      Navigator.pushReplacementNamed(
-                        context,
-                        PageRouteNames.loginScreen,
-                      );
-                    case RegisterError():
-                      toastification.show(
-                        title: Text("Some Thing went wrong "),
-                        type: ToastificationType.error,
-                        autoCloseDuration: Duration(seconds: 3),
-                      );
-                  }
-                },
-                builder: (context, state) {
-                  return Customelevatedbutton(
-                    backGroundColor: ColorPalette.yellow,
-                    buttonText: "Create Account",
-                    onPressed: () {
-                      if (formKey.currentState!.validate()) {
-                        context.read<RegisterCubit>().signUp(
-                          emailController.text,
-                          phoneController.text,
-                          passwordController.text,
-                          nameController.text,
-                          selectedImage!,
+                Customtextformfield(
+                  validator: (value) {
+                    return AppValidators.validateConfirmPassword(
+                      value,
+                      passwordController.text,
+                    );
+                  },
+                  prefixIcon: Assets.icons.passwordicn.svg(width: 25, height: 31),
+                  controller: confirmController,
+                  hintText: "Confirm Password",
+                  suffixIcon: Assets.icons.eyeofficn.svg(
+                    width: 30.726966857910156,
+                    height: 30.113611221313477,
+                  ),
+                ),
+                Customtextformfield(
+                  validator: (value) {
+                    return AppValidators.validatePhone(value);
+                  },
+                  prefixIcon: Assets.icons.phoneIcn.svg(width: 25, height: 25),
+                  controller: phoneController,
+                  hintText: "Phone",
+                ),
+                BlocConsumer<RegisterCubit, RegisterState>(
+                  listener: (context, state) {
+                    switch (state) {
+                      case RegisterInitial():
+                        SizedBox.shrink();
+                      case RegisterLoading():
+                        Center(child: CircularProgressIndicator());
+                      case RegisterSuccess():
+                        toastification.show(
+                          type: ToastificationType.success,
+                          title: Text("Registered Successfully"),
+                          autoCloseDuration: Duration(seconds: 3),
                         );
-                      }
-                    },
-                    forGroundColor: ColorPalette.primaryColor,
-                  );
-                },
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    "Already Have Account?",
-                    style: textTheme.labelLarge?.copyWith(
-                      color: ColorPalette.textColor,
+                        Navigator.pushReplacementNamed(
+                          context,
+                          PageRouteNames.loginScreen,
+                        );
+                      case RegisterError():
+                        toastification.show(
+                          title: Text("Some Thing went wrong "),
+                          type: ToastificationType.error,
+                          autoCloseDuration: Duration(seconds: 3),
+                        );
+                    }
+                  },
+                  builder: (context, state) {
+                    return Customelevatedbutton(
+                      backGroundColor: ColorPalette.yellow,
+                      buttonText: "Create Account",
+                      onPressed: () {
+                        if (formKey.currentState!.validate()) {
+                          context.read<RegisterCubit>().signUp(
+                            emailController.text,
+                            phoneController.text,
+                            passwordController.text,
+                            nameController.text,
+                            selectedImage!,
+                          );
+                        }
+                      },
+                      forGroundColor: ColorPalette.primaryColor,
+                    );
+                  },
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      "Already Have Account?",
+                      style: textTheme.labelLarge?.copyWith(
+                        color: ColorPalette.textColor,
+                      ),
+                    ),
+                    Customtextbutton(text: "Login"),
+                  ],
+                ),
+                Center(
+                  child: Container(
+                    width: 75,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(50),
+                      border: Border.all(color: ColorPalette.yellow),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      spacing: 10,
+                      children: [
+                        Assets.images.en.image(),
+                        Assets.images.eg.image(),
+                      ],
                     ),
                   ),
-                  Customtextbutton(text: "Login"),
-                ],
-              ),
-              Center(
-                child: Container(
-                  width: 75,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(50),
-                    border: Border.all(color: ColorPalette.yellow),
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    spacing: 10,
-                    children: [
-                      Assets.images.en.image(),
-                      Assets.images.eg.image(),
-                    ],
-                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

@@ -28,6 +28,7 @@ class _CustomtextformfieldState extends State<Customtextformfield> {
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
     return TextFormField(
+
       keyboardType: widget.keyboardType,
       validator: widget.validator,
       controller: widget.controller,
