@@ -19,6 +19,7 @@ class OnBoardingPages extends StatelessWidget {
           return OnboardingPageDetails(
             page: pagesList[index],
             isFirst: index == 0,
+            isLast: index==pagesList.length-1,
             index: index,
           );
         },

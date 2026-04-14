@@ -48,9 +48,13 @@ class $AssetsIconsGen {
   /// File path: assets/icons/googleicn.svg
   SvgGenImage get googleicn => const SvgGenImage('assets/icons/googleicn.svg');
 
-  /// File path: assets/icons/home_selected_Icn.png
-  AssetGenImage get homeSelectedIcn =>
-      const AssetGenImage('assets/icons/home_selected_Icn.png');
+  /// File path: assets/icons/home_selected_icon.svg
+  SvgGenImage get homeSelectedIcon =>
+      const SvgGenImage('assets/icons/home_selected_icon.svg');
+
+  /// File path: assets/icons/home_unselected_icon.svg
+  SvgGenImage get homeUnselectedIcon =>
+      const SvgGenImage('assets/icons/home_unselected_icon.svg');
 
   /// File path: assets/icons/icon _Identification_.svg
   SvgGenImage get iconIdentification =>
@@ -75,7 +79,7 @@ class $AssetsIconsGen {
       const SvgGenImage('assets/icons/search_unselected_Icn.svg');
 
   /// List of all assets
-  List<dynamic> get values => [
+  List<SvgGenImage> get values => [
     folder,
     profielSelectedIcn,
     profielUnselectedIcn,
@@ -85,7 +89,8 @@ class $AssetsIconsGen {
     exploreUnselectedIcn,
     eyeofficn,
     googleicn,
-    homeSelectedIcn,
+    homeSelectedIcon,
+    homeUnselectedIcon,
     iconIdentification,
     listIcn,
     passwordicn,
@@ -101,6 +106,10 @@ class $AssetsImagesGen {
   /// File path: assets/images/1917.png
   AssetGenImage get a1917 => const AssetGenImage('assets/images/1917.png');
 
+  /// File path: assets/images/1917_Sam_Mendes2.png
+  AssetGenImage get a1917SamMendes2 =>
+      const AssetGenImage('assets/images/1917_Sam_Mendes2.png');
+
   /// File path: assets/images/1917_samMendes.jpg
   AssetGenImage get a1917SamMendes =>
       const AssetGenImage('assets/images/1917_samMendes.jpg');
@@ -108,10 +117,6 @@ class $AssetsImagesGen {
   /// File path: assets/images/BadBoysRideOrDie.png
   AssetGenImage get badBoysRideOrDie =>
       const AssetGenImage('assets/images/BadBoysRideOrDie.png');
-
-  /// File path: assets/images/DrStrang.jpg
-  AssetGenImage get drStrang =>
-      const AssetGenImage('assets/images/DrStrang.jpg');
 
   /// File path: assets/images/DrStrange.png
   AssetGenImage get drStrange =>
@@ -143,9 +148,24 @@ class $AssetsImagesGen {
   AssetGenImage get theGodfather =>
       const AssetGenImage('assets/images/TheGodfather.png');
 
+  /// File path: assets/images/WatchNow.png
+  AssetGenImage get watchNow =>
+      const AssetGenImage('assets/images/WatchNow.png');
+
+  /// File path: assets/images/appLogo.png
+  AssetGenImage get appLogo => const AssetGenImage('assets/images/appLogo.png');
+
+  /// File path: assets/images/availableNow.png
+  AssetGenImage get availableNow =>
+      const AssetGenImage('assets/images/availableNow.png');
+
   /// File path: assets/images/badboysride.jpg
   AssetGenImage get badboysride =>
       const AssetGenImage('assets/images/badboysride.jpg');
+
+  /// File path: assets/images/drStrang.jpg
+  AssetGenImage get drStrang =>
+      const AssetGenImage('assets/images/drStrang.jpg');
 
   /// File path: assets/images/empty.png
   AssetGenImage get empty => const AssetGenImage('assets/images/empty.png');
@@ -197,9 +217,9 @@ class $AssetsImagesGen {
   /// List of all assets
   List<AssetGenImage> get values => [
     a1917,
+    a1917SamMendes2,
     a1917SamMendes,
     badBoysRideOrDie,
-    drStrang,
     drStrange,
     eg,
     en,
@@ -208,7 +228,11 @@ class $AssetsImagesGen {
     moviesPosters,
     splashScreen,
     theGodfather,
+    watchNow,
+    appLogo,
+    availableNow,
     badboysride,
+    drStrang,
     empty,
     onBoarding1,
     onboarding2,

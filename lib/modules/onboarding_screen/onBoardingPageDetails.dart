@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:movieapp/core/Routes/PageRouteNames.dart';
 import 'package:movieapp/models/pages_model.dart';
 import 'package:movieapp/modules/onboarding_screen/onBoardingPages.dart';
 
@@ -10,9 +11,11 @@ class OnboardingPageDetails extends StatefulWidget {
     required this.page,
     this.isFirst = true,
     required this.index,
+    required this.isLast,
   });
   final PagesModel page;
   final bool isFirst;
+  final bool isLast;
   int index = 0;
   static final PageController controller = OnBoardingPages.controller;
   @override
@@ -69,10 +72,15 @@ class _OnboardingPageDetailsState extends State<OnboardingPageDetails> {
 
                 ElevatedButton(
                   onPressed: () {
-                    OnboardingPageDetails.controller.nextPage(
-                      duration: Duration(milliseconds: 600),
-                      curve: Curves.easeInOut,
-                    );
+                    widget.isLast == true
+                        ? Navigator.pushNamed(
+                            context,
+                            PageRouteNames.loginScreen,
+                          )
+                        : OnboardingPageDetails.controller.nextPage(
+                            duration: Duration(milliseconds: 600),
+                            curve: Curves.easeInOut,
+                          );
                   },
                   style: ButtonStyle(
                     backgroundColor: WidgetStatePropertyAll(
@@ -93,7 +101,7 @@ class _OnboardingPageDetailsState extends State<OnboardingPageDetails> {
                       ),
                     ),
                   ),
-                  child: Text("Next"),
+                  child: widget.isLast == true ? Text("Finish") : Text("Next"),
                 ),
                 widget.isFirst == false
                     ? ElevatedButton(
@@ -102,9 +110,7 @@ class _OnboardingPageDetailsState extends State<OnboardingPageDetails> {
                             duration: Duration(milliseconds: 600),
                             curve: Curves.easeInOut,
                           );
-                          setState(() {
-
-                          });
+                          setState(() {});
                         },
                         style: ButtonStyle(
                           backgroundColor: WidgetStatePropertyAll(

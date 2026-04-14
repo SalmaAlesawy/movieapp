@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "86175222826",
+    "project_id": "movieappsalma",
+    "storage_bucket": "movieappsalma.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:86175222826:android:c417b32a74eb9b8c248753",
+        "android_client_info": {
+          "package_name": "com.example.movieapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB_53LQh5hdqx4e7F2KMIT_eJi7UXitw1w"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
